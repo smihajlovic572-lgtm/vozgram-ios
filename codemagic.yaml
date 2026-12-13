@@ -14,6 +14,7 @@ workflows:
           set -eu
           mkdir -p package/Payload artifacts
           test -x output/Vozgram.app/Vozgram
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconFiles" output/Vozgram.app/Info.plist
           ditto output/Vozgram.app package/Payload/Vozgram.app
           (cd package && /usr/bin/zip -qr -y ../artifacts/Vozgram.ipa Payload)
           unzip -tq artifacts/Vozgram.ipa
